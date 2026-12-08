@@ -8,12 +8,12 @@ A C# sales analyst agent for **Gulfwind Outfitters**, a fictional Gulf Coast ret
 Microsoft Agent Framework and hosted in Microsoft Foundry. The same agent grows across a four-part
 series. Each part has a git tag, so you can check out the code exactly as it was shown.
 
-| Part | Tag | What the agent gains |
-|---|---|---|
-| 1. From idea to production agent | `part-1` | Prompt agent prototype, then a C# hosted agent with typed tools, debugged locally and deployed |
-| 2. One toolbox to rule them all | `part-2` (coming Dec 17) | Governed tools: an inventory MCP server in C#, an orders API and product knowledge in a Foundry Toolbox |
-| 3. Multi-agent workflows | coming soon | A team of agents: analyst, inventory planner and reviewer |
-| 4. Ship it where people work | coming soon | Published to Teams and Microsoft 365 Copilot, with human approval |
+| Part | Article | Tag | What the agent gains |
+|---|---|---|---|
+| 1. From idea to production agent | [Read on LinkedIn](https://www.linkedin.com/pulse/from-idea-production-agent-microsoft-foundry-toolkit-net-piovano-gquce) | `part-1` | Prompt agent prototype, then a C# hosted agent with typed tools, debugged locally and deployed |
+| 2. One toolbox to rule them all | Coming Dec 17 | `part-2` | Governed tools: an inventory MCP server in C#, an orders API and product knowledge in a Foundry Toolbox |
+| 3. Multi-agent workflows | Coming soon | `part-3` | A team of agents: analyst, inventory planner and reviewer |
+| 4. Ship it where people work | Coming soon | `part-4` | Published to Teams and Microsoft 365 Copilot, with human approval |
 
 ![Agent Inspector connected to the local agent](docs/images/agent-inspector.png)
 
