@@ -1,5 +1,9 @@
 # Foundry Agents in .NET
 
+![Foundry Agents in .NET: a C# agent with Microsoft Agent Framework, Agent Inspector and azd](docs/images/banner.jpg)
+
+*Community project by Pablo Piovano, Microsoft MVP. Not an official Microsoft repository.*
+
 A C# sales analyst agent for **Gulfwind Outfitters**, a fictional Gulf Coast retailer, built with
 Microsoft Agent Framework and hosted in Microsoft Foundry. The same agent grows across a four-part
 series. Each part has a git tag, so you can check out the code exactly as it was shown.
