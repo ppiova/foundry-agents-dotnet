@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": { "value": "${AZURE_ENV_NAME}" },
+    "location": { "value": "${AZURE_LOCATION}" },
+    "inventoryApiKey": { "value": "${INVENTORY_API_KEY}" },
+    "ordersApiKey": { "value": "${ORDERS_API_KEY}" },
+    "inventoryMcpExists": { "value": "${SERVICE_INVENTORY_MCP_RESOURCE_EXISTS=false}" },
+    "ordersApiExists": { "value": "${SERVICE_ORDERS_API_RESOURCE_EXISTS=false}" }
+  }
+}

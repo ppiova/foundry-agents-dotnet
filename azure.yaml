@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
-# Adapted from microsoft-foundry/foundry-samples (samples/csharp/hosted-agents/agent-framework/local-tools), MIT.
+# Adapted from microsoft-foundry/foundry-samples (samples/csharp/hosted-agents/agent-framework/local-tools
+# and foundry-toolbox-server-side), MIT.
 
 requiredVersions:
   azd: '>=1.40.1'
@@ -33,15 +34,45 @@ services:
     kind: hosted
     name: gulfwind-analyst
     displayName: Gulfwind Sales Analyst
-    description: Sales analyst for Gulfwind Outfitters (fictional), with typed C# tools over a sales CSV.
+    description: Sales and operations analyst for Gulfwind Outfitters (fictional), with typed C# tools and a Foundry Toolbox.
     protocols:
       - protocol: responses
         version: 2.0.0
     env:
       AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+      TOOLBOX_NAME: gulfwind-toolbox
     container:
       resources:
         cpu: '0.5'
         memory: 1Gi
+  # The governed tools: an MCP server and a REST API, both in C#, on Azure Container Apps.
+  inventory-mcp:
+    host: containerapp
+    project: src/gulfwind-inventory-mcp
+    language: dotnet
+    docker:
+      path: Dockerfile
+      registry: ${TOOLS_REGISTRY_ENDPOINT}
+      remoteBuild: true
+  orders-api:
+    host: containerapp
+    project: src/gulfwind-orders-api
+    language: dotnet
+    docker:
+      path: Dockerfile
+      registry: ${TOOLS_REGISTRY_ENDPOINT}
+      remoteBuild: true
+hooks:
+  preprovision:
+    shell: pwsh
+    run: ./scripts/new-api-keys.ps1
 infra:
-  provider: microsoft.foundry
+  layers:
+    - name: foundry
+      provider: microsoft.foundry
+    - name: tools
+      provider: bicep
+      path: infra/tools
+      module: main
+      dependsOn:
+        - foundry

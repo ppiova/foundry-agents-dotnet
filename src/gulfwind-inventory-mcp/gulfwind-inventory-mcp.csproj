@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>GulfwindInventoryMcp</RootNamespace>
+    <AssemblyName>gulfwind-inventory-mcp</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>14b359bc-5981-4cfd-92e5-b91397c3dca6</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Official MCP C# SDK: server hosting over Streamable HTTP. -->
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="data\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>GulfwindOrdersApi</RootNamespace>
+    <AssemblyName>gulfwind-orders-api</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>d18e69db-e304-4cd1-be50-09672ade9a5a</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Built-in OpenAPI document generation for ASP.NET Core. -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="data\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,357 @@
+{
+  "asOf": "2026-07-01",
+  "products": [
+    {
+      "sku": "GW-SUP-106",
+      "name": "Gulfwind Cruiser 10'6\" inflatable SUP",
+      "category": "Paddleboards",
+      "price": 399,
+      "supplier": "Gulf Paddle Co."
+    },
+    {
+      "sku": "GW-SUP-116",
+      "name": "Gulfwind Explorer 11'6\" touring SUP",
+      "category": "Paddleboards",
+      "price": 449,
+      "supplier": "Gulf Paddle Co."
+    },
+    {
+      "sku": "GW-CHR-LOW",
+      "name": "Siesta low beach chair",
+      "category": "Beach Chairs",
+      "price": 59,
+      "supplier": "Keys Outdoor Supply"
+    },
+    {
+      "sku": "GW-CHR-BKP",
+      "name": "Backpack beach chair",
+      "category": "Beach Chairs",
+      "price": 72,
+      "supplier": "Keys Outdoor Supply"
+    },
+    {
+      "sku": "GW-SNK-SET",
+      "name": "Mask and snorkel set",
+      "category": "Snorkel Gear",
+      "price": 39,
+      "supplier": "Reef Line Imports"
+    },
+    {
+      "sku": "GW-SNK-FIN",
+      "name": "Travel fins",
+      "category": "Snorkel Gear",
+      "price": 55,
+      "supplier": "Reef Line Imports"
+    },
+    {
+      "sku": "GW-SUN-50M",
+      "name": "Reef-friendly mineral sunscreen SPF 50",
+      "category": "Sun Care",
+      "price": 15,
+      "supplier": "Coastal Care Labs"
+    },
+    {
+      "sku": "GW-SUN-30S",
+      "name": "Sport sunscreen spray SPF 30",
+      "category": "Sun Care",
+      "price": 13,
+      "supplier": "Coastal Care Labs"
+    },
+    {
+      "sku": "GW-COL-45",
+      "name": "Gulfwind 45 qt hard cooler",
+      "category": "Coolers",
+      "price": 229,
+      "supplier": "Bayfront Coolers"
+    },
+    {
+      "sku": "GW-COL-SB",
+      "name": "Soft cooler backpack",
+      "category": "Coolers",
+      "price": 129,
+      "supplier": "Bayfront Coolers"
+    }
+  ],
+  "stock": [
+    {
+      "store": "Sarasota",
+      "sku": "GW-SUP-106",
+      "onHand": 22,
+      "reorderPoint": 40,
+      "reorderQuantity": 60
+    },
+    {
+      "store": "Sarasota",
+      "sku": "GW-SUP-116",
+      "onHand": 14,
+      "reorderPoint": 25,
+      "reorderQuantity": 30
+    },
+    {
+      "store": "Sarasota",
+      "sku": "GW-CHR-LOW",
+      "onHand": 48,
+      "reorderPoint": 30,
+      "reorderQuantity": 40
+    },
+    {
+      "store": "Sarasota",
+      "sku": "GW-CHR-BKP",
+      "onHand": 41,
+      "reorderPoint": 25,
+      "reorderQuantity": 30
+    },
+    {
+      "store": "Sarasota",
+      "sku": "GW-SNK-SET",
+      "onHand": 52,
+      "reorderPoint": 30,
+      "reorderQuantity": 40
+    },
+    {
+      "store": "Sarasota",
+      "sku": "GW-SNK-FIN",
+      "onHand": 38,
+      "reorderPoint": 20,
+      "reorderQuantity": 30
+    },
+    {
+      "store": "Sarasota",
+      "sku": "GW-SUN-50M",
+      "onHand": 140,
+      "reorderPoint": 60,
+      "reorderQuantity": 120
+    },
+    {
+      "store": "Sarasota",
+      "sku": "GW-SUN-30S",
+      "onHand": 96,
+      "reorderPoint": 50,
+      "reorderQuantity": 100
+    },
+    {
+      "store": "Sarasota",
+      "sku": "GW-COL-45",
+      "onHand": 61,
+      "reorderPoint": 30,
+      "reorderQuantity": 40
+    },
+    {
+      "store": "Sarasota",
+      "sku": "GW-COL-SB",
+      "onHand": 44,
+      "reorderPoint": 25,
+      "reorderQuantity": 30
+    },
+    {
+      "store": "Tampa",
+      "sku": "GW-SUP-106",
+      "onHand": 31,
+      "reorderPoint": 15,
+      "reorderQuantity": 25
+    },
+    {
+      "store": "Tampa",
+      "sku": "GW-SUP-116",
+      "onHand": 18,
+      "reorderPoint": 10,
+      "reorderQuantity": 15
+    },
+    {
+      "store": "Tampa",
+      "sku": "GW-CHR-LOW",
+      "onHand": 36,
+      "reorderPoint": 20,
+      "reorderQuantity": 30
+    },
+    {
+      "store": "Tampa",
+      "sku": "GW-CHR-BKP",
+      "onHand": 29,
+      "reorderPoint": 15,
+      "reorderQuantity": 20
+    },
+    {
+      "store": "Tampa",
+      "sku": "GW-SNK-SET",
+      "onHand": 18,
+      "reorderPoint": 40,
+      "reorderQuantity": 80
+    },
+    {
+      "store": "Tampa",
+      "sku": "GW-SNK-FIN",
+      "onHand": 27,
+      "reorderPoint": 25,
+      "reorderQuantity": 40
+    },
+    {
+      "store": "Tampa",
+      "sku": "GW-SUN-50M",
+      "onHand": 88,
+      "reorderPoint": 40,
+      "reorderQuantity": 80
+    },
+    {
+      "store": "Tampa",
+      "sku": "GW-SUN-30S",
+      "onHand": 74,
+      "reorderPoint": 40,
+      "reorderQuantity": 80
+    },
+    {
+      "store": "Tampa",
+      "sku": "GW-COL-45",
+      "onHand": 33,
+      "reorderPoint": 20,
+      "reorderQuantity": 25
+    },
+    {
+      "store": "Tampa",
+      "sku": "GW-COL-SB",
+      "onHand": 26,
+      "reorderPoint": 15,
+      "reorderQuantity": 20
+    },
+    {
+      "store": "St. Petersburg",
+      "sku": "GW-SUP-106",
+      "onHand": 35,
+      "reorderPoint": 20,
+      "reorderQuantity": 30
+    },
+    {
+      "store": "St. Petersburg",
+      "sku": "GW-SUP-116",
+      "onHand": 21,
+      "reorderPoint": 12,
+      "reorderQuantity": 15
+    },
+    {
+      "store": "St. Petersburg",
+      "sku": "GW-CHR-LOW",
+      "onHand": 40,
+      "reorderPoint": 20,
+      "reorderQuantity": 40
+    },
+    {
+      "store": "St. Petersburg",
+      "sku": "GW-CHR-BKP",
+      "onHand": 31,
+      "reorderPoint": 15,
+      "reorderQuantity": 20
+    },
+    {
+      "store": "St. Petersburg",
+      "sku": "GW-SNK-SET",
+      "onHand": 64,
+      "reorderPoint": 40,
+      "reorderQuantity": 60
+    },
+    {
+      "store": "St. Petersburg",
+      "sku": "GW-SNK-FIN",
+      "onHand": 45,
+      "reorderPoint": 25,
+      "reorderQuantity": 40
+    },
+    {
+      "store": "St. Petersburg",
+      "sku": "GW-SUN-50M",
+      "onHand": 92,
+      "reorderPoint": 40,
+      "reorderQuantity": 80
+    },
+    {
+      "store": "St. Petersburg",
+      "sku": "GW-SUN-30S",
+      "onHand": 71,
+      "reorderPoint": 40,
+      "reorderQuantity": 80
+    },
+    {
+      "store": "St. Petersburg",
+      "sku": "GW-COL-45",
+      "onHand": 47,
+      "reorderPoint": 30,
+      "reorderQuantity": 40
+    },
+    {
+      "store": "St. Petersburg",
+      "sku": "GW-COL-SB",
+      "onHand": 38,
+      "reorderPoint": 20,
+      "reorderQuantity": 30
+    },
+    {
+      "store": "Naples",
+      "sku": "GW-SUP-106",
+      "onHand": 26,
+      "reorderPoint": 15,
+      "reorderQuantity": 25
+    },
+    {
+      "store": "Naples",
+      "sku": "GW-SUP-116",
+      "onHand": 17,
+      "reorderPoint": 10,
+      "reorderQuantity": 15
+    },
+    {
+      "store": "Naples",
+      "sku": "GW-CHR-LOW",
+      "onHand": 58,
+      "reorderPoint": 35,
+      "reorderQuantity": 50
+    },
+    {
+      "store": "Naples",
+      "sku": "GW-CHR-BKP",
+      "onHand": 49,
+      "reorderPoint": 30,
+      "reorderQuantity": 40
+    },
+    {
+      "store": "Naples",
+      "sku": "GW-SNK-SET",
+      "onHand": 44,
+      "reorderPoint": 25,
+      "reorderQuantity": 40
+    },
+    {
+      "store": "Naples",
+      "sku": "GW-SNK-FIN",
+      "onHand": 30,
+      "reorderPoint": 15,
+      "reorderQuantity": 25
+    },
+    {
+      "store": "Naples",
+      "sku": "GW-SUN-50M",
+      "onHand": 30,
+      "reorderPoint": 60,
+      "reorderQuantity": 120
+    },
+    {
+      "store": "Naples",
+      "sku": "GW-SUN-30S",
+      "onHand": 82,
+      "reorderPoint": 40,
+      "reorderQuantity": 80
+    },
+    {
+      "store": "Naples",
+      "sku": "GW-COL-45",
+      "onHand": 52,
+      "reorderPoint": 30,
+      "reorderQuantity": 40
+    },
+    {
+      "store": "Naples",
+      "sku": "GW-COL-SB",
+      "onHand": 41,
+      "reorderPoint": 25,
+      "reorderQuantity": 30
+    }
+  ]
+}
