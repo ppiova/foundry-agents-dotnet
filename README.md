@@ -11,9 +11,17 @@ four-part series. Each part has a git tag, so you can check out the code exactly
 | Part | Article | Tag | What the agent gains |
 |---|---|---|---|
 | 1. From idea to production agent | [Read on LinkedIn](https://www.linkedin.com/pulse/from-idea-production-agent-microsoft-foundry-toolkit-net-piovano-gquce) | `part-1` | Prompt agent prototype, then a C# hosted agent with typed tools, debugged locally and deployed |
-| 2. One toolbox to rule them all | Coming Dec 17 | `part-2` | Governed tools: an inventory MCP server in C#, an orders API and product knowledge in a Foundry Toolbox |
+| 2. One toolbox to rule them all | [Read on LinkedIn](https://www.linkedin.com/pulse/one-toolbox-rule-them-all-foundry-toolboxes-mcp-net-pablo-piovano-o2lzc/) | `part-2` | Governed tools: an inventory MCP server in C#, an orders API and product knowledge in a Foundry Toolbox |
 | 3. Multi-agent workflows | Coming soon | `part-3` | A team of agents: analyst, inventory planner and reviewer |
 | 4. Ship it where people work | Coming soon | `part-4` | Published to Teams and Microsoft 365 Copilot, with human approval |
+
+To get the code as it was in Part 2:
+
+```powershell
+git clone https://github.com/ppiova/foundry-agents-dotnet
+cd foundry-agents-dotnet
+git checkout part-2
+```
 
 ## What is in Part 2
 
@@ -75,7 +83,7 @@ dotnet run               # Responses endpoint on http://localhost:8088
 ```
 
 The local agent uses the same toolbox in Foundry, so deploy the tools and run `setup-toolbox.ps1`
-first. Open **Agent Inspector** in Foundry Toolkit and point it to `http://localhost:8088`,. Without VS Code: `azd ai inspector launch`.
+first. Open **Agent Inspector** in Foundry Toolkit and point it to `http://localhost:8088`. Without VS Code: `azd ai inspector launch`.
 
 To work on the MCP server by itself:
 
