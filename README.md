@@ -29,12 +29,12 @@ git checkout part-2
 
 | Folder | What it is |
 |---|---|
-| `src/gulfwind-analyst` | The hosted agent. Sales tools stay in-process; `AddFoundryToolboxes` adds the toolbox tools |
-| `src/gulfwind-inventory-mcp` | Remote MCP server built with the official MCP C# SDK: products, stock and low-stock alerts |
-| `src/gulfwind-orders-api` | ASP.NET Core minimal API with a built-in OpenAPI document: list, get and draft restock orders |
-| `knowledge/` | Synthetic product guides, indexed in a vector store for the `file_search` tool |
-| `scripts/setup-toolbox.ps1` | Creates the vector store, the Foundry connections that hold the API keys, and a new toolbox version |
-| `infra/tools/` | Bicep for the tools layer: Azure Container Apps and a container registry |
+| [`src/gulfwind-analyst`](src/gulfwind-analyst) | The hosted agent. Sales tools stay in-process; `AddFoundryToolboxes` adds the toolbox tools |
+| [`src/gulfwind-inventory-mcp`](src/gulfwind-inventory-mcp) | Remote MCP server built with the official MCP C# SDK: products, stock and low-stock alerts |
+| [`src/gulfwind-orders-api`](src/gulfwind-orders-api) | ASP.NET Core minimal API with a built-in OpenAPI document: list, get and draft restock orders |
+| [`knowledge/`](knowledge) | Synthetic product guides, indexed in a vector store for the `file_search` tool |
+| [`scripts/setup-toolbox.ps1`](scripts/setup-toolbox.ps1) | Creates the vector store, the Foundry connections that hold the API keys, and a new toolbox version |
+| [`infra/tools/`](infra/tools) | Bicep for the tools layer: Azure Container Apps and a container registry |
 
 The agent code has no tool URLs and no keys. It names a toolbox:
 
@@ -44,6 +44,17 @@ builder.Services.AddFoundryToolboxes(credential, toolboxName);   // "gulfwind-to
 
 At startup the host lists the toolbox's tools through one MCP endpoint, and Foundry runs every call
 with the credential stored in a project connection.
+
+## Start here
+
+Four places to read, in this order:
+
+1. [The one line in the agent](src/gulfwind-analyst/Program.cs#L55): the agent names a toolbox, next to its local sales tools.
+2. [The toolbox definition](scripts/setup-toolbox.ps1#L65-L91): three tool types (MCP, OpenAPI, file search) behind one endpoint, with an allow list.
+3. [The MCP server in C#](src/gulfwind-inventory-mcp/Program.cs#L37-L50): tools are plain methods with `[McpServerTool]` and descriptions.
+4. [The rules for the one write](src/gulfwind-orders-api/Program.cs#L79-L98): drafts only, known stores and SKUs, and a `409` for a duplicate order.
+
+The [LinkedIn article](https://www.linkedin.com/pulse/one-toolbox-rule-them-all-foundry-toolboxes-mcp-net-pablo-piovano-o2lzc/) walks through the same steps with screenshots and results.
 
 ## Prerequisites
 
@@ -107,6 +118,8 @@ Try:
 Orders live in memory: restart the orders API to reset the drafts.
 
 ## Toolbox notes
+
+What I hit while building this. The article tells the full story.
 
 - **File search shape.** Put `vector_store_ids` at the top level of the `file_search` tool. The
   nested `file_search.vector_store_ids` shape is accepted and stored, but calls then fail with
