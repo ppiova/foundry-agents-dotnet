@@ -13,12 +13,12 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $envValues = azd env get-values --output json --cwd $root | ConvertFrom-Json
-$project = $envValues.FOUNDRY_PROJECT_ENDPOINT.TrimEnd('/')
-$projectId = $envValues.AZURE_AI_PROJECT_ID
-$toolbox = 'gulfwind-toolbox'
 foreach ($name in 'FOUNDRY_PROJECT_ENDPOINT', 'AZURE_AI_PROJECT_ID', 'INVENTORY_MCP_URL', 'INVENTORY_API_KEY', 'ORDERS_API_URL', 'ORDERS_API_KEY') {
     if (-not $envValues.$name) { throw "$name is not set. Run azd provision first." }
 }
+$project = $envValues.FOUNDRY_PROJECT_ENDPOINT.TrimEnd('/')
+$projectId = $envValues.AZURE_AI_PROJECT_ID
+$toolbox = 'gulfwind-toolbox'
 
 $token = (azd auth token --scope https://ai.azure.com/.default --output json | ConvertFrom-Json).token
 $headers = @{ Authorization = "Bearer $token" }
@@ -46,9 +46,10 @@ if (-not $storeId) {
 $common = @('--project-endpoint', $project, '--force', '--output', 'json', '--cwd', $root)
 azd ai connection create gulfwind-inventory-mcp --kind remote-tool --target $envValues.INVENTORY_MCP_URL `
     --auth-type custom-keys --custom-key "x-api-key=$($envValues.INVENTORY_API_KEY)" @common | Out-Null
+if ($LASTEXITCODE -ne 0) { throw 'Creating the gulfwind-inventory-mcp connection failed.' }
 azd ai connection create gulfwind-orders-api --kind custom-keys --target $envValues.ORDERS_API_URL `
     --auth-type custom-keys --custom-key "x-api-key=$($envValues.ORDERS_API_KEY)" @common | Out-Null
-if ($LASTEXITCODE -ne 0) { throw 'Creating the connections failed.' }
+if ($LASTEXITCODE -ne 0) { throw 'Creating the gulfwind-orders-api connection failed.' }
 
 # 3. The toolbox: three kinds of tools behind one MCP endpoint.
 # Every OpenAPI tool result echoes the tool configuration, spec included, back to the model.

@@ -1,10 +1,11 @@
 // Gulfwind Outfitters restock orders: a small REST API described with OpenAPI.
 // Foundry Toolbox turns each operation into a tool and sends the API key stored in a Foundry connection.
 
-using System.Collections.Concurrent;
 using System.ComponentModel;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
-using System.Text.RegularExpressions;
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.OpenApi;
 
@@ -12,6 +13,8 @@ var builder = WebApplication.CreateBuilder(args);
 var publicUrl = builder.Configuration["PUBLIC_URL"];
 
 builder.Services.AddSingleton(OrderStore.Load(Path.Combine(AppContext.BaseDirectory, "data", "orders.json")));
+// Numbers are numbers: keeps the OpenAPI schema (and the tokens the toolbox echoes back) small.
+builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
 builder.Services.Configure<ForwardedHeadersOptions>(o =>
 {
     o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
@@ -44,11 +47,11 @@ var app = builder.Build();
 app.UseForwardedHeaders();
 
 // Every /orders call needs the key. Foundry keeps it in a project connection, never in the agent.
-var apiKey = app.Configuration["API_KEY"];
+var apiKey = Encoding.UTF8.GetBytes(app.Configuration["API_KEY"] ?? "");
 app.Use(async (context, next) =>
 {
     if (context.Request.Path.StartsWithSegments("/orders") &&
-        (string.IsNullOrEmpty(apiKey) || context.Request.Headers["x-api-key"] != apiKey))
+        (apiKey.Length == 0 || !CryptographicOperations.FixedTimeEquals(apiKey, Encoding.UTF8.GetBytes(context.Request.Headers["x-api-key"].ToString()))))
     {
         context.Response.StatusCode = StatusCodes.Status401Unauthorized;
         return;
@@ -73,51 +76,77 @@ app.MapGet("/orders/{id}", (OrderStore orders, [Description("Order ID, for examp
     .Produces<RestockOrder>()
     .Produces<string>(StatusCodes.Status404NotFound);
 
+// The only write the agent can trigger, so the rules live here, not in the prompt:
+// known store and SKU, a sane quantity, and never a second open order for the same store and SKU.
 app.MapPost("/orders", (OrderStore orders, NewRestockOrder request) =>
-        Validate(request) is { } error ? Results.BadRequest(error) : Results.Ok(orders.CreateDraft(request)))
+        Validate(request) is { } error ? Results.BadRequest(error)
+        : orders.TryCreateDraft(request, out var order, out var existing) ? Results.Ok(order)
+        : Results.Conflict($"Order {existing!.Id} ({existing.Status}) already covers {existing.Sku} in {existing.Store}. No new draft was created."))
     .WithName("createRestockOrderDraft")
-    .WithSummary("Create a restock order as a draft. Drafts are not sent to the supplier until a person approves them.")
+    .WithSummary("Create a restock order as a draft. Drafts are not sent to the supplier until a person approves them. Returns 409 if an open order already exists for the store and SKU.")
     .Produces<RestockOrder>()
-    .Produces<string>(StatusCodes.Status400BadRequest);
+    .Produces<string>(StatusCodes.Status400BadRequest)
+    .Produces<string>(StatusCodes.Status409Conflict);
 
 app.Run();
 
 static string? Validate(NewRestockOrder r) =>
-    !OrderStore.Stores.Contains(r.Store, StringComparer.OrdinalIgnoreCase) ? $"Unknown store '{r.Store}'. Use one of: {string.Join(", ", OrderStore.Stores)}."
-    : !Regex.IsMatch(r.Sku, "^GW-[A-Z0-9]+-[A-Z0-9]+$") ? $"Invalid SKU '{r.Sku}'. Expected a Gulfwind SKU such as GW-SUP-106."
+    !OrderStore.Stores.Contains(r.Store ?? "", StringComparer.OrdinalIgnoreCase) ? $"Unknown store '{r.Store}'. Use one of: {string.Join(", ", OrderStore.Stores)}."
+    : !OrderStore.Skus.Contains(r.Sku ?? "", StringComparer.OrdinalIgnoreCase) ? $"Unknown SKU '{r.Sku}'. Use one of: {string.Join(", ", OrderStore.Skus)}."
     : r.Quantity is < 1 or > 500 ? "Quantity must be between 1 and 500."
+    : r.Note?.Length > 200 ? "Note must be 200 characters or fewer."
     : null;
 
 record NewRestockOrder(
-    [property: Description("Store: Sarasota, Tampa, St. Petersburg or Naples.")] string Store,
-    [property: Description("Product SKU, for example GW-SUP-116.")] string Sku,
+    [property: Description("Store: Sarasota, Tampa, St. Petersburg or Naples.")] string? Store,
+    [property: Description("Product SKU, for example GW-SUP-116.")] string? Sku,
     [property: Description("Units to order, 1 to 500.")] int Quantity,
-    [property: Description("Optional reason for the order.")] string? Note = null);
+    [property: Description("Optional reason for the order, up to 200 characters.")] string? Note = null);
 
 record RestockOrder(string Id, string Store, string Sku, int Quantity, string Status, string CreatedOn, string? ExpectedOn, string? Note);
 
 sealed class OrderStore(IEnumerable<RestockOrder> seed)
 {
     public static readonly string[] Stores = ["Sarasota", "Tampa", "St. Petersburg", "Naples"];
-    readonly ConcurrentDictionary<string, RestockOrder> orders = new(seed.ToDictionary(o => o.Id), StringComparer.OrdinalIgnoreCase);
-    int next = 1004;
+    public static readonly string[] Skus =
+        ["GW-SUP-106", "GW-SUP-116", "GW-CHR-LOW", "GW-CHR-BKP", "GW-SNK-SET", "GW-SNK-FIN", "GW-SUN-50M", "GW-SUN-30S", "GW-COL-45", "GW-COL-SB"];
+    static readonly string[] OpenStatuses = ["draft", "approved", "shipped"];
+
+    readonly Dictionary<string, RestockOrder> orders = seed.ToDictionary(o => o.Id, StringComparer.OrdinalIgnoreCase);
+    readonly Lock gate = new();
+    int next = seed.Select(o => int.Parse(o.Id.AsSpan(3))).DefaultIfEmpty(1000).Max();
 
     public static OrderStore Load(string path) =>
         new(JsonSerializer.Deserialize<List<RestockOrder>>(File.ReadAllText(path), JsonSerializerOptions.Web) ?? []);
 
-    public IEnumerable<RestockOrder> List(string? store, string? status) => orders.Values
-        .Where(o => (store is null || o.Store.Equals(store, StringComparison.OrdinalIgnoreCase)) &&
-                    (status is null || o.Status.Equals(status, StringComparison.OrdinalIgnoreCase)))
-        .OrderBy(o => o.Id);
+    public IEnumerable<RestockOrder> List(string? store, string? status)
+    {
+        lock (gate)
+            return orders.Values
+                .Where(o => (store is null || o.Store.Equals(store, StringComparison.OrdinalIgnoreCase)) &&
+                            (status is null || o.Status.Equals(status, StringComparison.OrdinalIgnoreCase)))
+                .OrderBy(o => o.Id)
+                .ToList();
+    }
 
-    public RestockOrder? Get(string id) => orders.GetValueOrDefault(id);
+    public RestockOrder? Get(string id)
+    {
+        lock (gate) return orders.GetValueOrDefault(id);
+    }
 
-    public RestockOrder CreateDraft(NewRestockOrder r)
+    // Check and insert under one lock, so two concurrent calls can't both create a draft.
+    public bool TryCreateDraft(NewRestockOrder r, out RestockOrder? order, out RestockOrder? existing)
     {
         var store = Stores.First(s => s.Equals(r.Store, StringComparison.OrdinalIgnoreCase));
-        var order = new RestockOrder($"RO-{Interlocked.Increment(ref next)}", store, r.Sku, r.Quantity, "draft",
-            DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd"), null, r.Note);
-        orders[order.Id] = order;
-        return order;
+        var sku = Skus.First(s => s.Equals(r.Sku, StringComparison.OrdinalIgnoreCase));
+        lock (gate)
+        {
+            existing = orders.Values.FirstOrDefault(o => o.Store == store && o.Sku == sku && OpenStatuses.Contains(o.Status));
+            if (existing is not null) { order = null; return false; }
+            order = new RestockOrder($"RO-{++next}", store, sku, r.Quantity, "draft",
+                DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd"), null, r.Note);
+            orders[order.Id] = order;
+            return true;
+        }
     }
 }

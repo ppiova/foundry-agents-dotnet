@@ -6,7 +6,6 @@
     <AssemblyName>gulfwind-inventory-mcp</AssemblyName>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <UserSecretsId>14b359bc-5981-4cfd-92e5-b91397c3dca6</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

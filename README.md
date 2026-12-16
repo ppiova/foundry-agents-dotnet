@@ -26,12 +26,12 @@ four-part series. Each part has a git tag, so you can check out the code exactly
 | `src/gulfwind-orders-api` | ASP.NET Core minimal API with a built-in OpenAPI document: list, get and draft restock orders |
 | `knowledge/` | Synthetic product guides, indexed in a vector store for the `file_search` tool |
 | `scripts/setup-toolbox.ps1` | Creates the vector store, the Foundry connections that hold the API keys, and a new toolbox version |
-| `infra/` | Bicep for the tools layer: Azure Container Apps and a container registry |
+| `infra/tools/` | Bicep for the tools layer: Azure Container Apps and a container registry |
 
 The agent code has no tool URLs and no keys. It names a toolbox:
 
 ```csharp
-builder.Services.AddFoundryToolboxes(credential, "gulfwind-toolbox");
+builder.Services.AddFoundryToolboxes(credential, toolboxName);   // "gulfwind-toolbox", from TOOLBOX_NAME
 ```
 
 At startup the host lists the toolbox's tools through one MCP endpoint, and Foundry runs every call
@@ -40,9 +40,10 @@ with the credential stored in a project connection.
 ## Prerequisites
 
 - .NET 10 SDK
-- Azure Developer CLI 1.40.1 or later, with `azd ext install azure.ai.agents` and `azd ext install azure.ai.connections`
+- Azure Developer CLI 1.40.1 or later, with the `azure.ai.agents`, `azure.ai.connections` and `azure.ai.toolboxes` extensions
+  (`azd ext install <name>`)
 - PowerShell 7
-- VS Code with the Foundry Toolkit extension (optional, for Agent Inspector and the Toolboxes view)
+- VS Code with the Foundry Toolkit extension, for Agent Inspector (without VS Code, `azd ai inspector launch`)
 - An Azure subscription where you can create a Microsoft Foundry resource and Azure Container Apps
 
 ## Deploy to Microsoft Foundry
@@ -56,8 +57,10 @@ azd deploy orders-api                    # C# REST API with OpenAPI
 azd deploy gulfwind-analyst              # the hosted agent
 ```
 
-The toolbox must exist before the agent starts: the host lists its tools at startup, and if one
-source fails, the agent does not start. Run `setup-toolbox.ps1` again after you change a tool: it
+Create the toolbox before you run the agent. If the host cannot list the toolbox's tools (a source
+is down, a key is wrong, the toolbox does not exist), the agent still starts, but without any
+toolbox tools: the startup log shows "could not be enumerated at startup" instead of
+`discovered 7 tool(s)`. Run `setup-toolbox.ps1` again after you change a tool: it
 creates a new immutable version and makes it the default, with no agent redeploy.
 
 The two tool services run one warm replica each (0.25 vCPU, 0.5 GiB), so the demo costs a few dollars
@@ -72,8 +75,7 @@ dotnet run               # Responses endpoint on http://localhost:8088
 ```
 
 The local agent uses the same toolbox in Foundry, so deploy the tools and run `setup-toolbox.ps1`
-first. Open **Agent Inspector** in Foundry Toolkit and point it to `http://localhost:8088`, or press
-F5 with "Debug Local Agent HTTP Server". Without VS Code: `azd ai inspector launch`.
+first. Open **Agent Inspector** in Foundry Toolkit and point it to `http://localhost:8088`,. Without VS Code: `azd ai inspector launch`.
 
 To work on the MCP server by itself:
 
@@ -101,12 +103,15 @@ Orders live in memory: restart the orders API to reset the drafts.
 - **File search shape.** Put `vector_store_ids` at the top level of the `file_search` tool. The
   nested `file_search.vector_store_ids` shape is accepted and stored, but calls then fail with
   `Missing/Empty required meta parameter 'vector_store_ids'`.
-- **Approvals.** `require_approval` travels with the tool definition, but the toolbox endpoint does not
-  enforce it: the agent runtime has to. Here, writes are safe by design: the API can only create
-  drafts. Human approval comes in Part 4.
+- **One source down, whole toolbox down.** The toolbox lists its tools all or nothing: if one
+  source fails, the agent gets none of the toolbox tools, the healthy ones included.
+- **Writes.** Every tool here uses `require_approval = 'never'`. In my tests, `'always'` was stored
+  but did not stop calls through the toolbox endpoint. The rules for the one write live in
+  the orders API instead: it only creates drafts, accepts known stores and SKUs, and returns `409`
+  if an open order already exists for the same store and SKU. Human approval comes in Part 4.
 - **Token budget.** Every OpenAPI tool result echoes the tool configuration, spec included, in
-  `_meta`. The setup script trims the spec. With the default deployment capacity (10K tokens per
-  minute), a multi-step restock question can hit the rate limit: raise `capacity` in `azure.yaml`
+  `_meta`. The setup script trims the spec. A question uses about 7.6K tokens, so with the default
+  deployment capacity (10K tokens per minute) the second question in a row can hit the rate limit: raise `capacity` in `azure.yaml`
   if you see `Model deployment rate limit exceeded`.
 - **Tool names.** The toolbox prefixes tools by source: `inventory___get_stock`,
   `orders___createRestockOrderDraft`, `product_guides`.

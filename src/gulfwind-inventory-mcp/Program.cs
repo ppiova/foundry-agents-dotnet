@@ -2,6 +2,7 @@
 // Foundry Toolbox reaches it over Streamable HTTP and sends the API key stored in a Foundry connection.
 
 using System.ComponentModel;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using ModelContextProtocol.Server;
@@ -17,11 +18,11 @@ builder.Services
 var app = builder.Build();
 
 // Every MCP call needs the key. Foundry keeps it in a project connection, never in the agent.
-var apiKey = app.Configuration["API_KEY"];
+var apiKey = Encoding.UTF8.GetBytes(app.Configuration["API_KEY"] ?? "");
 app.Use(async (context, next) =>
 {
     if (context.Request.Path.StartsWithSegments("/mcp") &&
-        (string.IsNullOrEmpty(apiKey) || context.Request.Headers["x-api-key"] != apiKey))
+        (apiKey.Length == 0 || !CryptographicOperations.FixedTimeEquals(apiKey, Encoding.UTF8.GetBytes(context.Request.Headers["x-api-key"].ToString()))))
     {
         context.Response.StatusCode = StatusCodes.Status401Unauthorized;
         return;
@@ -55,7 +56,9 @@ sealed class InventoryTools(Inventory inventory)
     {
         var rows = inventory.Rows().Where(r =>
             Matches(r.Store, store) && Matches(r.Product.Category, category) && Matches(r.Product.Sku, sku)).ToList();
-        if (rows.Count == 0) return "No stock rows match those filters. Stores: Sarasota, Tampa, St. Petersburg, Naples.";
+        if (rows.Count == 0)
+            return "No stock rows match those filters. Stores: Sarasota, Tampa, St. Petersburg, Naples. " +
+                $"Categories: {string.Join(", ", inventory.Products.Select(p => p.Category).Distinct())}.";
 
         var text = new StringBuilder($"Inventory as of {inventory.AsOf}\n");
         foreach (var r in rows)

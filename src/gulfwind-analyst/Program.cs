@@ -2,8 +2,6 @@
 // Part 2: sales tools stay in-process; inventory, orders and product guides come from a Foundry Toolbox.
 // Hosting and toolbox setup adapted from the C# hosted-agent samples in microsoft-foundry/foundry-samples (MIT).
 
-#pragma warning disable OPENAI001 // Foundry Toolbox hosting APIs are experimental
-
 using System.ComponentModel;
 using System.Globalization;
 using Azure.AI.AgentServer.Core;

@@ -6,7 +6,6 @@
     <AssemblyName>gulfwind-orders-api</AssemblyName>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <UserSecretsId>d18e69db-e304-4cd1-be50-09672ade9a5a</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

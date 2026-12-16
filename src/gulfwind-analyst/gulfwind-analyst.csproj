@@ -6,7 +6,6 @@
     <AssemblyName>gulfwind-analyst</AssemblyName>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <UserSecretsId>f6eac5fd-74a4-4585-9d2b-171e16002182</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
