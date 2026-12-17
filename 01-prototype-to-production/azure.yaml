@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+# Adapted from microsoft-foundry/foundry-samples (samples/csharp/hosted-agents/agent-framework/local-tools), MIT.
+
+requiredVersions:
+  azd: '>=1.40.1'
+  extensions:
+    azure.ai.agents: '>=1.3.0'
+name: gulfwind-analyst
+services:
+  ai-project:
+    host: azure.ai.project
+    deployments:
+      - name: gpt-6-luna
+        model:
+          format: OpenAI
+          name: gpt-6-luna
+          version: '2026-09-22'
+        sku:
+          name: GlobalStandard
+          capacity: 10
+  gulfwind-analyst:
+    host: azure.ai.agent
+    project: src/gulfwind-analyst
+    language: csharp
+    codeConfiguration:
+      runtime: dotnet_10
+      entryPoint: gulfwind-analyst.dll
+    docker:
+      path: Dockerfile
+      remoteBuild: true
+    uses:
+      - ai-project
+    kind: hosted
+    name: gulfwind-analyst
+    displayName: Gulfwind Sales Analyst
+    description: Sales analyst for Gulfwind Outfitters (fictional), with typed C# tools over a sales CSV.
+    protocols:
+      - protocol: responses
+        version: 2.0.0
+    env:
+      AZURE_AI_MODEL_DEPLOYMENT_NAME: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
+    container:
+      resources:
+        cpu: '0.5'
+        memory: 1Gi
+infra:
+  provider: microsoft.foundry

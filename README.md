@@ -4,154 +4,104 @@
 
 *Community project by Pablo Piovano, Microsoft MVP. Not an official Microsoft repository.*
 
-A C# sales and operations analyst agent for **Gulfwind Outfitters**, a fictional Gulf Coast retailer,
-built with Microsoft Agent Framework and hosted in Microsoft Foundry. The same agent grows across a
-four-part series. Each part has a git tag, so you can check out the code exactly as it was shown.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
+![Parts published: 2 of 4](https://img.shields.io/badge/parts%20published-2%20of%204-2ea44f)
 
-| Part | Article | Tag | What the agent gains |
-|---|---|---|---|
-| 1. From idea to production agent | [Read on LinkedIn](https://www.linkedin.com/pulse/from-idea-production-agent-microsoft-foundry-toolkit-net-piovano-gquce) | `part-1` | Prompt agent prototype, then a C# hosted agent with typed tools, debugged locally and deployed |
-| 2. One toolbox to rule them all | [Read on LinkedIn](https://www.linkedin.com/pulse/one-toolbox-rule-them-all-foundry-toolboxes-mcp-net-pablo-piovano-o2lzc/) | `part-2` | Governed tools: an inventory MCP server in C#, an orders API and product knowledge in a Foundry Toolbox |
-| 3. Multi-agent workflows | Coming soon | `part-3` | A team of agents: analyst, inventory planner and reviewer |
-| 4. Ship it where people work | Coming soon | `part-4` | Published to Teams and Microsoft 365 Copilot, with human approval |
+## A hands-on series: one AI agent in C#, from prototype to a team your coworkers can use
 
-To get the code as it was in Part 2:
+Four parts. Each one adds a capability to the same agent: a sales and operations analyst for
+**Gulfwind Outfitters**, a fictional Gulf Coast retailer. You build it with Microsoft Agent Framework,
+run it on your machine and host it in Microsoft Foundry.
+
+Every part is a folder with a complete, working app and its own README. Start at Part 1 and follow
+them in order, or jump to the part you need.
+
+## Parts
+
+| # | Part | What you build | Code | Article |
+|---|---|---|---|---|
+| 01 | From idea to production agent | A prompt agent prototype, then a C# hosted agent with typed tools, debugged locally and deployed | [01-prototype-to-production](01-prototype-to-production) | [Read](https://www.linkedin.com/pulse/from-idea-production-agent-microsoft-foundry-toolkit-net-piovano-gquce) |
+| 02 | One toolbox to rule them all | Governed tools: an inventory MCP server in C#, an orders API and product knowledge in one Foundry Toolbox | [02-toolboxes-and-mcp](02-toolboxes-and-mcp) | [Read](https://www.linkedin.com/pulse/one-toolbox-rule-them-all-foundry-toolboxes-mcp-net-pablo-piovano-o2lzc/) |
+| 03 | Agents that work as a team | A team of agents: analyst, inventory planner and reviewer in one Agent Framework workflow | Coming soon | Coming soon |
+| 04 | Ship it where people work | The agent published to Teams and Microsoft 365 Copilot, with human approval | Coming soon | Coming soon |
+
+## How to follow the series
+
+1. **Read the article** for the part. It tells the story: what I built, what broke and what I learned.
+2. **Open the part's folder.** Its README shows what you will build, the code to read first, and how
+   to deploy it.
+3. **Deploy it and ask the sample questions.** Each README lists them, with the answers to expect.
+4. **Clean up** with `azd down`, then go to the next part. The link is at the top and bottom of
+   each README.
+
+Each folder holds the whole app as it stands at that part: the previous part plus what is new. You
+never need code from another folder, so you can also start at any part.
+
+## Each part includes
+
+- A README with the same sections every time: what you will build, the code to read first, what it
+  looks like, how to deploy it, what to ask it and how to run it locally
+- The complete C# source, ready to deploy with the Azure Developer CLI (`azd`)
+- Screenshots of the agent running, and an architecture diagram from Part 2 on
+- The package versions it is pinned to, and notes on the problems I hit
+- A link to the article
+
+## What you need
+
+- .NET 10 SDK
+- Azure Developer CLI 1.40.1 or later
+- An Azure subscription where you can create a Microsoft Foundry resource (and Azure Container Apps,
+  from Part 2 on)
+- PowerShell 7, from Part 2 on
+- Optional: VS Code with the Foundry Toolkit extension, for Agent Inspector
+
+Each part's README lists the exact `azd` extensions it needs.
+
+## Quick start
 
 ```powershell
 git clone https://github.com/ppiova/foundry-agents-dotnet
-cd foundry-agents-dotnet
-git checkout part-2
-```
-
-## What is in Part 2
-
-![The gulfwind-analyst agent uses local sales tools and one Foundry Toolbox with an MCP server, an OpenAPI API and file search](docs/images/architecture.png)
-
-| Folder | What it is |
-|---|---|
-| [`src/gulfwind-analyst`](src/gulfwind-analyst) | The hosted agent. Sales tools stay in-process; `AddFoundryToolboxes` adds the toolbox tools |
-| [`src/gulfwind-inventory-mcp`](src/gulfwind-inventory-mcp) | Remote MCP server built with the official MCP C# SDK: products, stock and low-stock alerts |
-| [`src/gulfwind-orders-api`](src/gulfwind-orders-api) | ASP.NET Core minimal API with a built-in OpenAPI document: list, get and draft restock orders |
-| [`knowledge/`](knowledge) | Synthetic product guides, indexed in a vector store for the `file_search` tool |
-| [`scripts/setup-toolbox.ps1`](scripts/setup-toolbox.ps1) | Creates the vector store, the Foundry connections that hold the API keys, and a new toolbox version |
-| [`infra/tools/`](infra/tools) | Bicep for the tools layer: Azure Container Apps and a container registry |
-
-The agent code has no tool URLs and no keys. It names a toolbox:
-
-```csharp
-builder.Services.AddFoundryToolboxes(credential, toolboxName);   // "gulfwind-toolbox", from TOOLBOX_NAME
-```
-
-At startup the host lists the toolbox's tools through one MCP endpoint, and Foundry runs every call
-with the credential stored in a project connection.
-
-## Start here
-
-Four places to read, in this order:
-
-1. [The one line in the agent](src/gulfwind-analyst/Program.cs#L55): the agent names a toolbox, next to its local sales tools.
-2. [The toolbox definition](scripts/setup-toolbox.ps1#L65-L91): three tool types (MCP, OpenAPI, file search) behind one endpoint, with an allow list.
-3. [The MCP server in C#](src/gulfwind-inventory-mcp/Program.cs#L37-L50): tools are plain methods with `[McpServerTool]` and descriptions.
-4. [The rules for the one write](src/gulfwind-orders-api/Program.cs#L79-L98): drafts only, known stores and SKUs, and a `409` for a duplicate order.
-
-The [LinkedIn article](https://www.linkedin.com/pulse/one-toolbox-rule-them-all-foundry-toolboxes-mcp-net-pablo-piovano-o2lzc/) walks through the same steps with screenshots and results.
-
-## Prerequisites
-
-- .NET 10 SDK
-- Azure Developer CLI 1.40.1 or later, with the `azure.ai.agents`, `azure.ai.connections` and `azure.ai.toolboxes` extensions
-  (`azd ext install <name>`)
-- PowerShell 7
-- VS Code with the Foundry Toolkit extension, for Agent Inspector (without VS Code, `azd ai inspector launch`)
-- An Azure subscription where you can create a Microsoft Foundry resource and Azure Container Apps
-
-## Deploy to Microsoft Foundry
-
-```powershell
+cd foundry-agents-dotnet/01-prototype-to-production
+azd ext install azure.ai.agents
 azd auth login
-azd provision                            # Foundry project and model, plus Container Apps for the tools
-azd deploy inventory-mcp                 # C# MCP server
-azd deploy orders-api                    # C# REST API with OpenAPI
-./scripts/setup-toolbox.ps1              # vector store, connections, toolbox version (publishes it as default)
-azd deploy gulfwind-analyst              # the hosted agent
+azd provision
+azd deploy
 ```
 
-Create the toolbox before you run the agent. If the host cannot list the toolbox's tools (a source
-is down, a key is wrong, the toolbox does not exist), the agent still starts, but without any
-toolbox tools: the startup log shows "could not be enumerated at startup" instead of
-`discovered 7 tool(s)`. Run `setup-toolbox.ps1` again after you change a tool: it
-creates a new immutable version and makes it the default, with no agent redeploy.
+Then open the agent in the Foundry portal and ask: *Which region had the highest gross margin from
+January to June?* The [Part 1 README](01-prototype-to-production) has the details.
 
-The two tool services run one warm replica each (0.25 vCPU, 0.5 GiB), so the demo costs a few dollars
-a month plus the container registry. Run `azd down` when you are done.
+## The scenario
 
-## Run locally
+Gulfwind Outfitters sells paddleboards, beach chairs, coolers, snorkel gear and sun care in four
+stores: Sarasota, Tampa, St. Petersburg and Naples. The company and all of its data (sales,
+inventory, orders and product guides) are synthetic.
 
-```powershell
-cd src/gulfwind-analyst
-copy .env.example .env   # set FOUNDRY_PROJECT_ENDPOINT
-dotnet run               # Responses endpoint on http://localhost:8088
-```
+## Cost and cleanup
 
-The local agent uses the same toolbox in Foundry, so deploy the tools and run `setup-toolbox.ps1`
-first. Open **Agent Inspector** in Foundry Toolkit and point it to `http://localhost:8088`. Without VS Code: `azd ai inspector launch`.
+Each folder deploys on its own, with its own `azure.yaml`. Run `azd down` in a part before you
+deploy the next one, so you do not pay for two copies. From Part 2 on, the two tool services run as
+small Container Apps, which cost a few dollars a month plus the container registry.
 
-To work on the MCP server by itself:
+## Earlier snapshots
 
-```powershell
-cd src/gulfwind-inventory-mcp
-$env:API_KEY = "dev-key"; dotnet run    # MCP endpoint on http://localhost:5000/mcp, send header x-api-key
-```
+The articles for Parts 1 and 2 link to the git tags `part-1` and `part-2`. Those links still work:
+each tag shows the repository as it was when its article came out, before the code moved into one
+folder per part. The folders on `main` have the same code plus later fixes.
 
-If you get a 403 on `agents/write`, the local process picked another identity: keep
-`AZURE_TOKEN_CREDENTIALS=AzureDeveloperCliCredential` in `.env`, and make sure your user has the
-**Foundry User** role on the project.
+## Learn more
 
-Try:
+- [microsoft/agent-framework](https://github.com/microsoft/agent-framework): Microsoft Agent Framework
+- [microsoft-foundry/foundry-samples](https://github.com/microsoft-foundry/foundry-samples): the
+  official hosted-agent samples this code is adapted from
+- [modelcontextprotocol/csharp-sdk](https://github.com/modelcontextprotocol/csharp-sdk): the MCP C#
+  SDK used from Part 2 on
 
-- Which stores are running low on stock?
-- How many weeks of paddleboard stock does Sarasota have left at the June sales rate?
-- Draft restock orders for the low-stock items in Naples and Sarasota.
-- Which paddleboard should a first-time paddler buy, and does Tampa have it in stock?
-- Do these sales prove our sunscreen works? (expected: no, out of scope)
+## Questions and feedback
 
-Orders live in memory: restart the orders API to reset the drafts.
-
-## Toolbox notes
-
-What I hit while building this. The article tells the full story.
-
-- **File search shape.** Put `vector_store_ids` at the top level of the `file_search` tool. The
-  nested `file_search.vector_store_ids` shape is accepted and stored, but calls then fail with
-  `Missing/Empty required meta parameter 'vector_store_ids'`.
-- **One source down, whole toolbox down.** The toolbox lists its tools all or nothing: if one
-  source fails, the agent gets none of the toolbox tools, the healthy ones included.
-- **Writes.** Every tool here uses `require_approval = 'never'`. In my tests, `'always'` was stored
-  but did not stop calls through the toolbox endpoint. The rules for the one write live in
-  the orders API instead: it only creates drafts, accepts known stores and SKUs, and returns `409`
-  if an open order already exists for the same store and SKU. Human approval comes in Part 4.
-- **Token budget.** Every OpenAPI tool result echoes the tool configuration, spec included, in
-  `_meta`. The setup script trims the spec. A question uses about 7.6K tokens, so with the default
-  deployment capacity (10K tokens per minute) the second question in a row can hit the rate limit: raise `capacity` in `azure.yaml`
-  if you see `Model deployment rate limit exceeded`.
-- **Tool names.** The toolbox prefixes tools by source: `inventory___get_stock`,
-  `orders___createRestockOrderDraft`, `product_guides`.
-
-## Versions
-
-Pinned to the versions used by the official C# samples:
-`Microsoft.Agents.AI.Foundry.Hosting 1.22.0-preview.260918.1`, `Azure.AI.Projects 3.0.0-beta.2`.
-The latest preview (`1.29.0-preview.261207.1`) changed the hosting API and does not compile with
-this code. Upgrade on purpose, not by accident. The tools use `ModelContextProtocol.AspNetCore 2.4.1`
-and `Microsoft.AspNetCore.OpenApi 10.0.16`.
-
-## Credits
-
-Dockerfile, hosting and toolbox setup adapted from the C# hosted-agent samples in
-[microsoft-foundry/foundry-samples](https://github.com/microsoft-foundry/foundry-samples) (MIT):
-`local-tools`, `foundry-toolbox-server-side` and `toolbox-auth-paths`. Sales, inventory, orders and
-product guides are synthetic.
+Found a problem, or something that is not clear? [Open an issue](https://github.com/ppiova/foundry-agents-dotnet/issues).
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).

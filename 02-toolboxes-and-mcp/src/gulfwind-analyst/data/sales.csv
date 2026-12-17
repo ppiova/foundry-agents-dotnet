@@ -1,0 +1,121 @@
+month,region,category,units,unit_price,unit_cost
+2026-01,Sarasota,Paddleboards,101,420,234.13
+2026-01,Sarasota,Beach Chairs,112,65,28.59
+2026-01,Sarasota,Snorkel Gear,57,48,18.51
+2026-01,Sarasota,Sun Care,44,14,4.27
+2026-01,Sarasota,Coolers,129,180,99.45
+2026-01,Tampa,Paddleboards,80,420,241.7
+2026-01,Tampa,Beach Chairs,30,65,28.06
+2026-01,Tampa,Snorkel Gear,48,48,19.21
+2026-01,Tampa,Sun Care,30,14,4.23
+2026-01,Tampa,Coolers,91,180,100.48
+2026-01,St. Petersburg,Paddleboards,76,420,241.64
+2026-01,St. Petersburg,Beach Chairs,67,65,29.51
+2026-01,St. Petersburg,Snorkel Gear,100,48,19.91
+2026-01,St. Petersburg,Sun Care,95,14,4.33
+2026-01,St. Petersburg,Coolers,90,180,98.23
+2026-01,Naples,Paddleboards,52,420,235.21
+2026-01,Naples,Beach Chairs,95,65,28.77
+2026-01,Naples,Snorkel Gear,35,48,18.97
+2026-01,Naples,Sun Care,59,14,4.35
+2026-01,Naples,Coolers,81,180,96.67
+2026-02,Sarasota,Paddleboards,43,420,249.2
+2026-02,Sarasota,Beach Chairs,103,65,28.15
+2026-02,Sarasota,Snorkel Gear,151,48,18.97
+2026-02,Sarasota,Sun Care,105,14,4.11
+2026-02,Sarasota,Coolers,115,180,100.17
+2026-02,Tampa,Paddleboards,120,420,240.23
+2026-02,Tampa,Beach Chairs,51,65,29.85
+2026-02,Tampa,Snorkel Gear,36,48,19.51
+2026-02,Tampa,Sun Care,110,14,4.11
+2026-02,Tampa,Coolers,40,180,102.52
+2026-02,St. Petersburg,Paddleboards,120,420,233.88
+2026-02,St. Petersburg,Beach Chairs,60,65,29.11
+2026-02,St. Petersburg,Snorkel Gear,116,48,18.94
+2026-02,St. Petersburg,Sun Care,69,14,4.14
+2026-02,St. Petersburg,Coolers,100,180,96.69
+2026-02,Naples,Paddleboards,127,420,248.07
+2026-02,Naples,Beach Chairs,39,65,29.57
+2026-02,Naples,Snorkel Gear,48,48,19.27
+2026-02,Naples,Sun Care,56,14,4.06
+2026-02,Naples,Coolers,70,180,96.72
+2026-03,Sarasota,Paddleboards,218,420,247.01
+2026-03,Sarasota,Beach Chairs,153,65,28.43
+2026-03,Sarasota,Snorkel Gear,111,48,19.86
+2026-03,Sarasota,Sun Care,191,14,4.01
+2026-03,Sarasota,Coolers,200,180,94.37
+2026-03,Tampa,Paddleboards,92,420,241.19
+2026-03,Tampa,Beach Chairs,55,65,28.4
+2026-03,Tampa,Snorkel Gear,184,48,19.33
+2026-03,Tampa,Sun Care,150,14,4.12
+2026-03,Tampa,Coolers,141,180,98.99
+2026-03,St. Petersburg,Paddleboards,175,420,253.7
+2026-03,St. Petersburg,Beach Chairs,112,65,28.21
+2026-03,St. Petersburg,Snorkel Gear,65,48,18.71
+2026-03,St. Petersburg,Sun Care,127,14,4.22
+2026-03,St. Petersburg,Coolers,155,180,99.84
+2026-03,Naples,Paddleboards,177,420,245.63
+2026-03,Naples,Beach Chairs,98,65,28.43
+2026-03,Naples,Snorkel Gear,65,48,19.22
+2026-03,Naples,Sun Care,58,14,4.31
+2026-03,Naples,Coolers,172,180,95.14
+2026-04,Sarasota,Paddleboards,158,420,235.32
+2026-04,Sarasota,Beach Chairs,167,65,29.02
+2026-04,Sarasota,Snorkel Gear,63,48,18.98
+2026-04,Sarasota,Sun Care,153,14,4.41
+2026-04,Sarasota,Coolers,141,180,96.54
+2026-04,Tampa,Paddleboards,121,420,252.39
+2026-04,Tampa,Beach Chairs,45,65,29.78
+2026-04,Tampa,Snorkel Gear,59,48,19.55
+2026-04,Tampa,Sun Care,118,14,4.31
+2026-04,Tampa,Coolers,151,180,100.4
+2026-04,St. Petersburg,Paddleboards,59,420,238.57
+2026-04,St. Petersburg,Beach Chairs,66,65,29.11
+2026-04,St. Petersburg,Snorkel Gear,145,48,19.92
+2026-04,St. Petersburg,Sun Care,80,14,4.4
+2026-04,St. Petersburg,Coolers,150,180,95.82
+2026-04,Naples,Paddleboards,171,420,234.01
+2026-04,Naples,Beach Chairs,132,65,28.66
+2026-04,Naples,Snorkel Gear,133,48,19.21
+2026-04,Naples,Sun Care,71,14,4.05
+2026-04,Naples,Coolers,150,180,95.65
+2026-05,Sarasota,Paddleboards,200,420,253.89
+2026-05,Sarasota,Beach Chairs,226,65,27.79
+2026-05,Sarasota,Snorkel Gear,116,48,19.18
+2026-05,Sarasota,Sun Care,77,14,4.38
+2026-05,Sarasota,Coolers,218,180,103.8
+2026-05,Tampa,Paddleboards,171,420,238.91
+2026-05,Tampa,Beach Chairs,56,65,28.49
+2026-05,Tampa,Snorkel Gear,134,48,20.06
+2026-05,Tampa,Sun Care,60,14,4.3
+2026-05,Tampa,Coolers,172,180,94.74
+2026-05,St. Petersburg,Paddleboards,164,420,244.4
+2026-05,St. Petersburg,Beach Chairs,67,65,28.16
+2026-05,St. Petersburg,Snorkel Gear,120,48,20.06
+2026-05,St. Petersburg,Sun Care,73,14,4.1
+2026-05,St. Petersburg,Coolers,181,180,100.06
+2026-05,Naples,Paddleboards,80,420,254.05
+2026-05,Naples,Beach Chairs,163,65,29.92
+2026-05,Naples,Snorkel Gear,78,48,19.61
+2026-05,Naples,Sun Care,109,14,4.41
+2026-05,Naples,Coolers,147,180,97.75
+2026-06,Sarasota,Paddleboards,251,420,244.03
+2026-06,Sarasota,Beach Chairs,89,65,28.51
+2026-06,Sarasota,Snorkel Gear,77,48,18.89
+2026-06,Sarasota,Sun Care,186,14,4.22
+2026-06,Sarasota,Coolers,186,180,96.23
+2026-06,Tampa,Paddleboards,66,420,248.66
+2026-06,Tampa,Beach Chairs,63,65,28.46
+2026-06,Tampa,Snorkel Gear,209,48,18.3
+2026-06,Tampa,Sun Care,110,14,4.02
+2026-06,Tampa,Coolers,94,180,96.81
+2026-06,St. Petersburg,Paddleboards,137,420,236.64
+2026-06,St. Petersburg,Beach Chairs,75,65,29.9
+2026-06,St. Petersburg,Snorkel Gear,205,48,19.34
+2026-06,St. Petersburg,Sun Care,135,14,4.09
+2026-06,St. Petersburg,Coolers,135,180,102.04
+2026-06,Naples,Paddleboards,86,420,233.72
+2026-06,Naples,Beach Chairs,167,65,29.05
+2026-06,Naples,Snorkel Gear,126,48,19.03
+2026-06,Naples,Sun Care,202,14,4.3
+2026-06,Naples,Coolers,170,180,100.52
