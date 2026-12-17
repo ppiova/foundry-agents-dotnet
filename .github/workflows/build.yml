@@ -1,0 +1,33 @@
+# Builds every C# project in the repo, so a part that stops compiling shows up right away.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build every project
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t projects < <(find . -name '*.csproj' -not -path '*/bin/*' -not -path '*/obj/*' | sort)
+          echo "Found ${#projects[@]} projects"
+          for project in "${projects[@]}"; do
+            echo "::group::$project"
+            dotnet build "$project" --nologo
+            echo "::endgroup::"
+          done

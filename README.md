@@ -4,6 +4,7 @@
 
 *Community project by Pablo Piovano, Microsoft MVP. Not an official Microsoft repository.*
 
+[![build](https://github.com/ppiova/foundry-agents-dotnet/actions/workflows/build.yml/badge.svg)](https://github.com/ppiova/foundry-agents-dotnet/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
 ![Parts published: 2 of 4](https://img.shields.io/badge/parts%20published-2%20of%204-2ea44f)
