@@ -7,7 +7,7 @@
 [![build](https://github.com/ppiova/foundry-agents-dotnet/actions/workflows/build.yml/badge.svg)](https://github.com/ppiova/foundry-agents-dotnet/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
-![Parts published: 2 of 4](https://img.shields.io/badge/parts%20published-2%20of%204-2ea44f)
+![Parts published: 3 of 4](https://img.shields.io/badge/parts%20published-3%20of%204-2ea44f)
 
 ## A hands-on series: one AI agent in C#, from prototype to a team your coworkers can use
 
@@ -24,7 +24,7 @@ them in order, or jump to the part you need.
 |---|---|---|---|---|
 | 01 | From idea to production agent | A prompt agent prototype, then a C# hosted agent with typed tools, debugged locally and deployed | [01-prototype-to-production](01-prototype-to-production) | [Read](https://www.linkedin.com/pulse/from-idea-production-agent-microsoft-foundry-toolkit-net-piovano-gquce) |
 | 02 | One toolbox to rule them all | Governed tools: an inventory MCP server in C#, an orders API and product knowledge in one Foundry Toolbox | [02-toolboxes-and-mcp](02-toolboxes-and-mcp) | [Read](https://www.linkedin.com/pulse/one-toolbox-rule-them-all-foundry-toolboxes-mcp-net-pablo-piovano-o2lzc/) |
-| 03 | Agents that work as a team | A team of agents: analyst, inventory planner and reviewer in one Agent Framework workflow | Coming soon | Coming soon |
+| 03 | Agents that work as a team | A team of agents: analyst, inventory planner and reviewer in one Agent Framework workflow | [03-multi-agent-workflows](03-multi-agent-workflows) | Coming soon |
 | 04 | Ship it where people work | The agent published to Teams and Microsoft 365 Copilot, with human approval | Coming soon | Coming soon |
 
 ## How to follow the series

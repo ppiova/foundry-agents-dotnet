@@ -1,6 +1,6 @@
 # Part 2: One toolbox to rule them all
 
-[Previous: Part 1. From idea to production agent](../01-prototype-to-production) | [Series home](../README.md) | Next: Part 3. Agents that work as a team (coming soon)
+[Previous: Part 1. From idea to production agent](../01-prototype-to-production) | [Series home](../README.md) | Next: [Part 3. Agents that work as a team](../03-multi-agent-workflows)
 
 *Part 2 of [Foundry Agents in .NET](../README.md). Read the article:
 [One toolbox to rule them all: Foundry Toolboxes and MCP with .NET](https://www.linkedin.com/pulse/one-toolbox-rule-them-all-foundry-toolboxes-mcp-net-pablo-piovano-o2lzc/).*
@@ -160,4 +160,4 @@ product guides are synthetic.
 
 ---
 
-[Previous: Part 1. From idea to production agent](../01-prototype-to-production) | [Series home](../README.md) | Next: Part 3. Agents that work as a team (coming soon)
+[Previous: Part 1. From idea to production agent](../01-prototype-to-production) | [Series home](../README.md) | Next: [Part 3. Agents that work as a team](../03-multi-agent-workflows)
