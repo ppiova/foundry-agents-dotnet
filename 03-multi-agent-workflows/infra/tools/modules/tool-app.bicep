@@ -37,8 +37,9 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
           ]
         }
       ]
-      // One warm replica: the toolbox lists tools when the agent starts, and orders live in memory.
-      scale: { minReplicas: 1, maxReplicas: 1 }
+      // Scale to zero when idle: no compute cost, but the first call waits for a cold start and
+      // in-memory orders reset to the seed data. Set minReplicas to 1 to keep one warm replica.
+      scale: { minReplicas: 0, maxReplicas: 1 }
     }
   }
 }
