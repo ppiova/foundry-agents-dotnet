@@ -85,8 +85,9 @@ toolbox tools: the startup log shows "could not be enumerated at startup" instea
 `discovered 7 tool(s)`. Run `setup-toolbox.ps1` again after you change a tool: it
 creates a new immutable version and makes it the default, with no agent redeploy.
 
-The two tool services run one warm replica each (0.25 vCPU, 0.5 GiB), so the demo costs a few dollars
-a month plus the container registry. Run `azd down` when you are done.
+The two tool services (0.25 vCPU, 0.5 GiB each) scale to zero when idle, so between demos you pay
+mainly for the container registry. The first call after an idle period takes longer, and draft orders
+reset to the sample data. Run `azd down` when you are done.
 
 ## Try it
 
