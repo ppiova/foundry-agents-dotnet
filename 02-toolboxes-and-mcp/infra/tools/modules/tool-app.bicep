@@ -9,6 +9,8 @@ param image string
 @secure()
 param apiKey string
 param publicUrl string
+@description('0 stops the app when idle; 1 keeps one warm replica.')
+param minReplicas int
 
 resource app 'Microsoft.App/containerApps@2024-03-01' = {
   name: name
@@ -37,8 +39,7 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
           ]
         }
       ]
-      // One warm replica: the toolbox lists tools when the agent starts, and orders live in memory.
-      scale: { minReplicas: 1, maxReplicas: 1 }
+      scale: { minReplicas: minReplicas, maxReplicas: 1 }
     }
   }
 }

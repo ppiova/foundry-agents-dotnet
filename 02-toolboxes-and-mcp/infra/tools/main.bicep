@@ -86,6 +86,8 @@ module inventoryApp 'modules/tool-app.bicep' = {
     image: inventoryImage.outputs.image
     apiKey: inventoryApiKey
     publicUrl: 'https://ca-inventory-mcp-${token}.${appsEnv.properties.defaultDomain}'
+    // Keep one warm replica: the agent waits for this server's tool list at startup, and a cold start can time out.
+    minReplicas: 1
   }
 }
 
@@ -103,6 +105,8 @@ module ordersApp 'modules/tool-app.bicep' = {
     image: ordersImage.outputs.image
     apiKey: ordersApiKey
     publicUrl: 'https://ca-orders-api-${token}.${appsEnv.properties.defaultDomain}'
+    // Stop when idle: it is only called on demand. Draft orders live in memory, so they reset to the seed data.
+    minReplicas: 0
   }
 }
 
