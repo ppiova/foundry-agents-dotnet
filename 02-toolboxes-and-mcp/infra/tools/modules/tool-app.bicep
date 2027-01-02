@@ -9,6 +9,8 @@ param image string
 @secure()
 param apiKey string
 param publicUrl string
+@description('0 stops the app when idle; 1 keeps one warm replica.')
+param minReplicas int
 
 resource app 'Microsoft.App/containerApps@2024-03-01' = {
   name: name
@@ -37,9 +39,7 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
           ]
         }
       ]
-      // Scale to zero when idle: no compute cost, but the first call waits for a cold start and
-      // in-memory orders reset to the seed data. Set minReplicas to 1 to keep one warm replica.
-      scale: { minReplicas: 0, maxReplicas: 1 }
+      scale: { minReplicas: minReplicas, maxReplicas: 1 }
     }
   }
 }

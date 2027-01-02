@@ -106,9 +106,10 @@ next to the Part 2 agent in the same project.
 The deployed agent reaches the toolbox with its own agent identity. The workflow runs inside the
 hosted agent: callers, the Playground and Agent Inspector see one agent.
 
-The two tool services (0.25 vCPU, 0.5 GiB each) scale to zero when idle, so between demos you pay
-mainly for the container registry. The first call after an idle period takes longer, and draft orders
-reset to the sample data. Model calls are billed as you use them. Run `azd down` when you are done.
+The inventory server keeps one warm replica (0.25 vCPU, 0.5 GiB), because the agent waits for its tool
+list at startup. The orders API scales to zero when idle, so its first call takes longer and draft orders
+reset to the sample data. Between demos you pay a few dollars a month for the warm replica, plus the
+container registry. Model calls are billed as you use them. Run `azd down` when you are done.
 
 ## Try it
 
